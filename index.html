@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIC 1.0 Certificate Verification | YPDC-UAF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#071E33;color:#fff;min-height:100vh}
+header{background:#fff;padding:10px;text-align:center}header img{max-width:880px;width:100%}
+main{max-width:760px;margin:40px auto;padding:20px;text-align:center}
+h1{color:#D0BA6C;font-size:34px;margin:10px 0}p{color:#dbe4ee;font-family:Arial,sans-serif;line-height:1.6}
+.card{background:#0d2c47;border:1px solid #D0BA6C;border-radius:18px;padding:28px;margin-top:24px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+input{width:100%;padding:16px;border-radius:10px;border:2px solid #D0BA6C;font-size:18px;text-align:center;text-transform:uppercase}
+button{width:100%;padding:16px;margin-top:14px;border:0;border-radius:10px;background:#D0BA6C;color:#071E33;font-size:18px;font-weight:bold;cursor:pointer}
+#result{margin-top:20px;font-family:Arial,sans-serif;text-align:left}
+.ok{background:#0f3d2e;border:1px solid #2ecc71;padding:18px;border-radius:12px}
+.bad{background:#3d0f14;border:1px solid #e74c3c;padding:18px;border-radius:12px}
+footer{text-align:center;padding:20px;color:#D0BA6C;font-family:Arial,sans-serif}
+</style></head><body>
+<header><img src="header.jpg" alt="YPDC-UAF header"></header>
+<main><h1>Certificate Verification</h1>
+<p>Policy Innovation Competition 1.0<br>23-24 December 2026, University of Agriculture Faisalabad<br>Organized by YPDC-UAF, 159 University Chapters</p>
+<div class="card"><p>Enter Certificate ID printed on your certificate</p>
+<input id="cid" placeholder="PIC-2026-0001"><button onclick="verify()">Verify Certificate</button>
+<div id="result"></div></div></main>
+<footer>@uaf.ypdc | ypdcuaf@gmail.com | +92 304 1728974</footer>
+<script>
+const DB={
+"PIC-2026-0001":{name:"Sample Participant",type:"Certificate of Participation",event:"Policy Innovation Competition 1.0",date:"23-24 December 2026",status:"Valid"},
+"PIC-2026-0002":{name:"Sample Organizer",type:"Certificate of Appreciation",event:"Policy Innovation Competition 1.0",date:"23-24 December 2026",status:"Valid"}
+};
+function verify(){const id=document.getElementById('cid').value.trim().toUpperCase();const r=document.getElementById('result');const c=DB[id];
+r.innerHTML=c?`<div class="ok"><h3>✅ Verified - ${c.status}</h3><p><b>Name:</b> ${c.name}<br><b>Certificate:</b> ${c.type}<br><b>Event:</b> ${c.event}<br><b>Date:</b> ${c.date}<br><b>Certificate ID:</b> ${id}</p></div>`
+:`<div class="bad"><h3>❌ Not Found</h3><p>Yeh Certificate ID record mein nahi mila. ID dobara check kar ke likhein.</p></div>`;}
+</script></body></html>
